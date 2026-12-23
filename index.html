@@ -640,6 +640,37 @@ html.lock{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.trk i{transition:none}}
 .tl-d time .ko{font-family:var(--sans);font-weight:600;letter-spacing:-.01em}
+
+/* ===== 덜어내기 — 위 CSS에 덮어쓰기 ===== */
+/* [1] 히어로 스티커 6개 숨김 — 리드 문장·02 보유 스킬과 같은 단어 반복 */
+.hero>.stk{display:none}
+/* [2] 숫자 블록 4개 → 한 장짜리 띠 (그림자 4개 → 1개) */
+.hero .nums{margin-top:56px;gap:0;border:2px solid var(--ink);border-radius:var(--r);background:#fff;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.hero .nums div{border:0;border-radius:0;box-shadow:none;background:none;padding:22px 26px}
+.hero .nums div+div{border-left:1.5px dashed rgba(23,23,26,.28)}
+.hero .nums b{font-size:40px}
+@media(max-width:900px){
+  .hero .nums div+div{border-left:0}
+  .hero .nums div:nth-child(even){border-left:1.5px dashed rgba(23,23,26,.28)}
+  .hero .nums div:nth-child(n+3){border-top:1.5px dashed rgba(23,23,26,.28)}
+  .hero .nums div{padding:18px 20px}
+  .hero .nums b{font-size:34px}
+}
+/* [3] 카드 앞면 — 태그 pill 2개 → 한 줄 텍스트, 키워드 칩 줄 숨김(담당 범위와 중복) */
+.sl .tags{gap:0}
+.sl .tags .tag{border:0;background:none;padding:0;border-radius:0;color:var(--gy)}
+.sl .tags .tag+.tag::before{content:'·';margin:0 .7em}
+.sl .ft{display:none}
+.pcard h3{margin-top:10px}
+@media(max-width:900px){.sl .tags{flex-direction:column;gap:3px}.sl .tags .tag+.tag::before{display:none}}
+/* [4] 그림자 겹침 정리 — 카드 안 요약표는 테두리만, 스킬 스티커 그림자·기울기 절반 */
+.cv{box-shadow:none;border-width:1.5px;border-color:rgba(23,23,26,.55)}
+.skz li{box-shadow:calc(2px - var(--hx)) calc(2px - var(--hy)) 0 var(--ink);
+  transform:translate(var(--hx),var(--hy)) rotate(calc(var(--rot) * .4)) scale(var(--s,1))}
+/* [5] 02 소제목 — '///' 장식 + 영문 중복 숨김, 한글만 */
+.rs-h{font-size:0;gap:0}
+.rs-h i{display:none}
+.rs-h span{font-size:17px;font-weight:800}
 </style>
 </head>
 <body>
