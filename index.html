@@ -683,6 +683,29 @@ html.lock{overflow:hidden}
 .rs-h{font-size:0;gap:0}
 .rs-h i{display:none}
 .rs-h span{font-size:17px;font-weight:800}
+/* 02 경력 — 왼쪽 증명사진 칸(시안 A 한 장 보드에서 가져옴) · 경력은 오른쪽 */
+.rs-top{display:grid;grid-template-columns:196px minmax(0,1fr);gap:48px;align-items:start}
+.idp{position:relative;width:196px;height:236px;background:#fff;border:var(--bw-3) solid var(--ink);border-radius:var(--r-md);padding:10px;margin:14px 0 0}
+.idp::before{content:'';position:absolute;left:50%;top:-13px;width:46px;height:20px;margin-left:-23px;background:var(--p1);border:var(--bw-3) solid var(--ink);border-radius:7px 7px 4px 4px;z-index:3}
+.idp-win{position:relative;width:100%;height:100%;border:var(--bw-2) solid var(--ink);border-radius:10px;background:#eaf0ff;overflow:hidden}
+.idp-win::before,.idp-win::after{content:'';position:absolute;left:50%;border:2px dashed rgba(23,23,26,.3);transition:opacity .2s var(--ez)}
+.idp-win::before{top:16%;width:42%;height:34%;margin-left:-21%;border-radius:50%}
+.idp-win::after{bottom:-14%;width:78%;height:42%;margin-left:-39%;border-radius:50% 50% 0 0}
+.idp.has .idp-win::before,.idp.has .idp-win::after{opacity:0}
+.lego.flying{z-index:57}
+.lego.to-frame{position:fixed}
+.lego.to-frame .lg-hand{opacity:0;transition:opacity .12s var(--ez)}
+.lego.framed{z-index:1}
+.lego.framed .lg-fig{filter:none}
+.lego.framed .lg-hand,.lego.framed .lg-bubble,.lego.to-frame .lg-bubble{display:none}
+.lego.framed .lg-legs{opacity:0}
+.lego.framed .lg-tilt{transform:rotate(calc(var(--hd) * .3))}
+@media(max-width:900px){
+  .rs-top{grid-template-columns:minmax(0,1fr);gap:28px}
+  .idp{width:138px;height:166px;padding:7px;border-radius:14px;margin:10px auto 0}
+  .idp::before{top:-10px;width:34px;height:15px;margin-left:-17px}
+  .idp-win{border-radius:8px}
+}
 </style>
 </head>
 <body>
@@ -762,15 +785,18 @@ html.lock{overflow:hidden}
   <article class="rsm" aria-label="임서하 이력서">
 
     <div class="rs-main">
-      <section class="rs-sec">
-        <header class="rs-sh"><h4 class="rs-h"><i aria-hidden="true">///</i>Experience <span>경력</span></h4><em class="rs-tot">기획 4년 5개월 · 개발 1년 1개월</em></header>
-        <ol class="tl">
-          <li><div class="tl-d"><time>2024.10 – <span class="ko">재직 중</span></time><small>서비스기획팀 매니저</small></div><div class="tl-b"><b>위드마인드</b><p>AI 교육·HR 서비스 8종 기획 (요구사항 정의·정책·화면설계·QA·운영)</p><p>서울형 R&amp;D 과제 인증 대응 — ISO/IEC 25023 사용성 검증 176건</p></div></li>
-          <li><div class="tl-d"><time>2023.02 – 2024.02</time><small>웹개발 사원</small></div><div class="tl-b"><b>이노다임</b><p>Java·Spring 기반 풀스택 웹 개발</p><p>DB 설계·쿼리 작성, 블랙박스·화이트박스 테스트</p></div></li>
-          <li><div class="tl-d"><time>2021.06 – 2022.01</time><small>상품기획·마케팅 사원</small></div><div class="tl-b"><b>케리비</b><p>시장조사·경쟁사 분석, 신제품 기획</p><p>상세페이지 기획 및 HTML/CSS 수정</p></div></li>
-          <li><div class="tl-d"><time>2019.08 – 2021.04</time><small>서비스기획 사원</small></div><div class="tl-b"><b>펫이지</b><p>반려동물 미용·호텔 예약 앱 '반핫' 기획</p><p>스토리보드·WBS 작성, 앱 고도화 기획</p></div></li>
-        </ol>
-      </section>
+      <div class="rs-top">
+        <figure class="idp" aria-hidden="true"><div class="idp-win" id="idpWin"></div></figure>
+        <section class="rs-sec">
+          <header class="rs-sh"><h4 class="rs-h"><i aria-hidden="true">///</i>Experience <span>경력</span></h4><em class="rs-tot">기획 4년 5개월 · 개발 1년 1개월</em></header>
+          <ol class="tl">
+            <li><div class="tl-d"><time>2024.10 – <span class="ko">재직 중</span></time><small>서비스기획팀 매니저</small></div><div class="tl-b"><b>위드마인드</b><p>AI 교육·HR 서비스 8종 기획 (요구사항 정의·정책·화면설계·QA·운영)</p><p>서울형 R&amp;D 과제 인증 대응 — ISO/IEC 25023 사용성 검증 176건</p></div></li>
+            <li><div class="tl-d"><time>2023.02 – 2024.02</time><small>웹개발 사원</small></div><div class="tl-b"><b>이노다임</b><p>Java·Spring 기반 풀스택 웹 개발</p><p>DB 설계·쿼리 작성, 블랙박스·화이트박스 테스트</p></div></li>
+            <li><div class="tl-d"><time>2021.06 – 2022.01</time><small>상품기획·마케팅 사원</small></div><div class="tl-b"><b>케리비</b><p>시장조사·경쟁사 분석, 신제품 기획</p><p>상세페이지 기획 및 HTML/CSS 수정</p></div></li>
+            <li><div class="tl-d"><time>2019.08 – 2021.04</time><small>서비스기획 사원</small></div><div class="tl-b"><b>펫이지</b><p>반려동물 미용·호텔 예약 앱 '반핫' 기획</p><p>스토리보드·WBS 작성, 앱 고도화 기획</p></div></li>
+          </ol>
+        </section>
+      </div>
 
       <div class="rs-row">
         <section class="rs-sec rs-skill">
@@ -1482,14 +1508,17 @@ P.forEach(function(p,i){ stack.appendChild(buildCard(p,i)); });
     update();
   })();
 
-  /* ---------- LEGO 프로필 : 히어로 슬롯 ↔ 좌하단 도킹(FLIP) + 섹션별 아이템 교체 ---------- */
+  /* ---------- LEGO 프로필 : 히어로 슬롯 ↔ 좌하단 도킹(FLIP) ↔ 02 증명사진 칸(점프) + 섹션별 아이템 교체 ---------- */
   (function(){
     var lego = document.getElementById('lego'), slot = document.querySelector('.lego-slot'), bub = document.getElementById('lgBubble');
     if(!lego || !slot) return;
-    var W = 183, H = 320;
+    var W = 183, H = 320, JUMP = 600;
     var TXT = {hero:'안녕하세요!\n임서하입니다 😊', work:'설계도 보는 중', way:'이력서 보는 중', contact:'읽어주셔서 감사합니다!'};
     var secs = [['work', document.getElementById('work')], ['way', document.getElementById('way')], ['contact', document.getElementById('contact')]];
-    var state = 'hero', docked = false, ticking = false, bubT = null;
+    var win = document.getElementById('idpWin'), idp = win ? win.parentNode : null;
+    var fig = lego.querySelector('.lg-fig'), legs = lego.querySelector('.lg-legs');
+    var state = 'hero', mode = 'hero', ticking = false, bubT = null, anims = [], tok = 0;
+    var docked = false;
     function mob(){ return window.innerWidth <= 900; }
     function hs(){ return mob() ? 0.62 : 1; }
     function ds(){ return window.innerWidth <= 900 ? 0.4 : 0.56; }
@@ -1530,14 +1559,108 @@ P.forEach(function(p,i){ stack.appendChild(buildCard(p,i)); });
       lego.classList.add('flip');
       lego.style.transform = fin;
     }
+
+    /* 증명사진 칸 : 칸 안쪽 폭에 맞춰 상반신(머리~허리)만 보이도록 배치 */
+    function frameGeo(){
+      var r = win.getBoundingClientRect(), cw = win.clientWidth, ch = win.clientHeight;
+      var s = cw * 0.92 / W;
+      var ox = (cw - W * s) / 2 - cw * 0.03, oy = ch * 0.07 - 0.077 * H * s;
+      return {s:s, ox:ox, oy:oy, x:r.left + win.clientLeft + ox, y:r.top + win.clientTop + oy};
+    }
+    function frameVisible(){
+      if(!win) return false;
+      var r = idp.getBoundingClientRect();
+      return r.bottom > 40 && r.top < window.innerHeight - 40;
+    }
+    function placeFrame(){
+      var g = frameGeo();
+      lego.style.left = g.ox + 'px'; lego.style.top = g.oy + 'px';
+      lego.style.transform = 'scale(' + g.s + ')';
+    }
+    function stopAnims(){ anims.forEach(function(a){ a.cancel(); }); anims = []; }
+    /* 애니메이션 없이 최종 위치에 둔다 */
+    function apply(m){
+      lego.classList.remove('flip', 'docked', 'framed', 'flying', 'to-frame', 'from-frame');
+      if(m === 'frame'){
+        win.appendChild(lego); lego.classList.add('framed'); placeFrame();
+        idp.classList.add('has'); docked = false;
+      } else {
+        if(lego.parentNode !== slot) slot.appendChild(lego);
+        if(idp) idp.classList.remove('has');
+        docked = m === 'dock';
+        if(docked){ lego.classList.add('docked'); layoutDock(); lego.style.transform = 'scale(' + ds() + ')'; }
+        else { lego.style.left = ''; lego.style.top = ''; lego.style.setProperty('--ds', 1); lego.style.transform = 'scale(' + hs() + ')'; }
+      }
+    }
+    /* 포물선 점프 (transform만) */
+    function jump(m){
+      var my = ++tok;
+      var r0 = lego.getBoundingClientRect();
+      var from = {x:r0.left, y:r0.top, s:r0.width / W};
+      stopAnims();
+      var vh = window.innerHeight;
+      if(m === 'frame' && (r0.bottom < 0 || r0.top > vh)){
+        /* 화면 밖(모바일 히어로 등)에 있으면 화면 왼쪽 아래에서 뛰어오른다 */
+        from = {x:16, y:vh + 10, s:ds()};
+      }
+      var to;
+      if(m === 'frame'){
+        var g = frameGeo();
+        if(lego.parentNode !== slot) slot.appendChild(lego);
+        lego.classList.remove('flip', 'docked', 'framed', 'from-frame');
+        lego.classList.add('flying', 'to-frame');
+        lego.style.left = g.x + 'px'; lego.style.top = g.y + 'px'; lego.style.transform = 'scale(' + g.s + ')';
+        to = {x:g.x, y:g.y, s:g.s};
+      } else {
+        apply(m);
+        lego.classList.add('flying', 'from-frame');
+        var r1 = lego.getBoundingClientRect();
+        to = {x:r1.left, y:r1.top, s:r1.width / W};
+      }
+      var dX = from.x - to.x, dY = from.y - to.y;
+      var arc = Math.max(90, Math.min(240, Math.abs(dY) * 0.3 + 80));
+      var kf = [], N = 18;
+      for(var i=0;i<=N;i++){
+        var t = i / N;
+        var x = dX * (1 - t), y = dY * (1 - t) - arc * 4 * t * (1 - t);
+        var s = from.s + (to.s - from.s) * t;
+        kf.push({transform:'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')', offset:t});
+      }
+      var a = lego.animate(kf, {duration:JUMP, easing:'cubic-bezier(.35,.1,.55,1)'});
+      anims.push(a);
+      anims.push(fig.animate([{transform:'rotate(0deg)'},{transform:'rotate(-9deg)', offset:.35},{transform:'rotate(5deg)', offset:.75},{transform:'rotate(0deg)'}], {duration:JUMP, easing:'ease-in-out'}));
+      if(legs){
+        anims.push(m === 'frame'
+          ? legs.animate([{opacity:1, transform:'none'},{opacity:1, transform:'none', offset:.62},{opacity:0, transform:'translateY(40px)'}], {duration:JUMP, fill:'forwards'})
+          : legs.animate([{opacity:0, transform:'translateY(40px)'},{opacity:1, transform:'none', offset:.35},{opacity:1, transform:'none'}], {duration:JUMP}));
+      }
+      a.onfinish = function(){
+        if(my !== tok) return;
+        stopAnims();
+        if(m === 'frame') apply('frame');
+        else lego.classList.remove('flying', 'from-frame');
+        /* 착지 — 살짝 찌그러졌다 복원 */
+        fig.style.transformOrigin = m === 'frame' ? '50% 58%' : '50% 100%';
+        var sq = fig.animate([{transform:'scale(1.07,.9)'},{transform:'scale(.97,1.04)', offset:.55},{transform:'none'}], {duration:240, easing:'ease-out'});
+        sq.onfinish = function(){ fig.style.transformOrigin = ''; };
+      };
+    }
+    function want(){
+      var s = current();
+      if(s === 'way' && frameVisible()) return ['way', 'frame'];
+      if(mob()) return [s === 'way' ? 'way' : 'hero', 'hero'];
+      return [s, s === 'hero' ? 'hero' : 'dock'];
+    }
     function update(){
       ticking = false;
-      var s = current();
-      if(mob()) s = 'hero';
-      var d = s !== 'hero';
-      if(d !== docked) setMode(d);
-      else if(docked) layoutDock();
-      setState(s);
+      var w = want(), m = w[1];
+      if(m !== mode){
+        var prev = mode; mode = m;
+        if(RM){ stopAnims(); apply(m); }
+        else if(m === 'frame' || prev === 'frame') jump(m);
+        else { stopAnims(); setMode(m === 'dock'); }
+      } else if(mode === 'dock' && !anims.length) layoutDock();
+      setState(w[0]);
     }
     function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
     lego.style.transform = 'scale(' + hs() + ')';
@@ -1546,20 +1669,29 @@ P.forEach(function(p,i){ stack.appendChild(buildCard(p,i)); });
     if(!RM){ lego.classList.add('build'); setTimeout(function(){ lego.classList.remove('build'); }, 2400); }
     setTimeout(function(){ showBubble(true); }, RM ? 300 : 1150);
     window.addEventListener('scroll', onScroll, {passive:true});
+    var rzT = null;
     window.addEventListener('resize', function(){
       slot.style.height = Math.round(H * hs()) + 'px'; slot.style.width = Math.round(W * hs()) + 'px';
-      if(docked && mob()) setMode(false);
+      if(mode === 'frame'){ if(!anims.length) placeFrame(); }
+      else if(docked && mob()){ mode = 'hero'; setMode(false); }
       else if(docked){ layoutDock(); lego.style.transform = 'scale(' + ds() + ')'; } else lego.style.transform = 'scale(' + hs() + ')';
+      clearTimeout(rzT); rzT = setTimeout(onScroll, 120);
     });
     lego.addEventListener('click', function(){ showBubble(state === 'hero'); if(!RM){ lego.classList.remove('build'); void lego.offsetWidth; lego.classList.add('build'); setTimeout(function(){lego.classList.remove('build');},2600); } });
     lego.addEventListener('mouseenter', function(){ showBubble(state === 'hero'); });
     if(FINE && !RM){
+      var mvT = false, mvE = null;
       document.addEventListener('mousemove', function(e){
-        var r = lego.getBoundingClientRect();
-        var cx = r.left + r.width * 0.46, cy = r.top + r.height * 0.3;
-        var dx = (e.clientX - cx) / window.innerWidth, dy = (e.clientY - cy) / window.innerHeight;
-        var ang = Math.max(-11, Math.min(11, dx * 34 + dy * 6));
-        lego.style.setProperty('--hd', ang.toFixed(2) + 'deg');
+        mvE = e;
+        if(mvT) return; mvT = true;
+        requestAnimationFrame(function(){
+          mvT = false;
+          var r = lego.getBoundingClientRect();
+          var cx = r.left + r.width * 0.46, cy = r.top + r.height * 0.3;
+          var dx = (mvE.clientX - cx) / window.innerWidth, dy = (mvE.clientY - cy) / window.innerHeight;
+          var ang = Math.max(-11, Math.min(11, dx * 34 + dy * 6));
+          lego.style.setProperty('--hd', ang.toFixed(2) + 'deg');
+        });
       }, {passive:true});
     }
     update();
