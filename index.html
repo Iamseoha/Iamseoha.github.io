@@ -669,6 +669,8 @@ html.lock{overflow:hidden}
 .sl .tags .tag{border:0;background:none;padding:0;border-radius:0;color:var(--gy)}
 .sl .tags .tag+.tag::before{content:'·';margin:0 .7em}
 .sl .ft{display:none}
+/* 카드 앞면 — 화면 이미지 뒤 색 원 제거 */
+.scr::before{display:none}
 .pcard h3{margin-top:10px}
 @media(max-width:900px){.sl .tags{flex-direction:column;gap:3px}.sl .tags .tag+.tag::before{display:none}}
 /* [4] 그림자 겹침 정리 — 카드 안 요약표는 테두리만, 스킬 스티커 그림자·기울기 절반 */
