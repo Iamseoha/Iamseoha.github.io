@@ -709,6 +709,109 @@ html.lock{overflow:hidden}
 /* 01 제목 위 공백 축소 — 히어로 아래 여백 40px와 합쳐 152 → 88px(모바일 120 → 72px) */
 #work{margin-top:48px}
 @media(max-width:900px){#work{margin-top:32px}}
+
+/* ===== 시안 4 · 색인 탭 스택 — 01 카드 앞면만 덮어쓰기 ===== */
+/* 스택: 모든 카드가 같은 높이에 붙고(띠 대신) 윗변 색인 탭이 한 줄로 남는다 */
+.stack{gap:22px;padding-top:44px}
+.stack>.pcard,.stack>.pcard:nth-child(n){top:128px;transform:none}
+.stack>.pcard{min-height:var(--eqh,0px)}
+.stack>.pcard::after{display:none}
+/* 색인 탭 */
+.itab{position:absolute;bottom:100%;left:20px;height:40px;display:flex;align-items:center;gap:8px;padding:0 14px;
+  background:inherit;color:#3d3d44;border:var(--bw-3) solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;
+  font:600 var(--t-sm)/1 var(--sans);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;overflow:hidden;
+  transition:transform .2s var(--ez)}
+.itab::before{content:'';position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none;transition:opacity .25s var(--ez)}
+.itab .itn{position:relative;font-family:var(--mono);font-size:var(--t-cap);font-weight:500;letter-spacing:.04em;color:#55555d}
+.itab .itm{position:relative}
+.itab.past::before{opacity:.07}
+.itab.on{color:var(--ink);font-weight:800}
+.itab.on .itn{color:var(--ink)}
+.itab.on .itn::before{content:'';display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--ac);border:var(--bw-1) solid var(--ink);vertical-align:1px}
+.itab:hover{transform:translateY(-3px)}
+.itab:focus-visible{outline-offset:-5px;border-radius:12px 12px 0 0}
+.itab.tight{padding:0 9px;gap:5px}
+.itab.tight .itn{display:none}
+.pcard.flying .itab,.pcard.is-open .itab{display:none}
+.pcard.flying{min-height:0}
+/* 앞면: 왼쪽 = 메타 · 큰 이름 · 설명 → 맨 아래 자세히 보기 / 오른쪽 = 대표 화면 */
+.pcard .sum{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.pcard .sl{display:flex;flex-direction:column;justify-content:center;align-self:stretch;gap:30px}
+.pcard .sl .tags .tag{font-size:var(--t-cap);letter-spacing:.06em;text-transform:none}
+.pcard h3{font-size:clamp(34px,4vw,52px);letter-spacing:-.045em;line-height:1.08;margin-top:12px;word-break:keep-all}
+.pcard h3 .en{font-size:.3em}
+.pcard .one{margin-top:18px;max-width:31em;font-size:var(--t-md);line-height:1.7;color:#3d3d44}
+.pcard .gorow{margin-top:0}
+/* 키오스크 기기 틀을 조금 줄여 8장 높이를 고르게(같은 자리에 겹쳐 쌓이므로 가장 긴 카드가 전체 높이를 정함) */
+@media(min-width:901px){
+  .pcard .scr.stand .ks{width:150px}.pcard .scr.stand .kf{width:196px}.pcard .scr.stand .kl{height:44px}
+  .pcard .scr.cab .ks{width:150px}.pcard .scr.cab .kf{width:124px}.pcard .scr.cab .kl{height:34px}
+}
+@media(max-width:900px){
+  .stack{padding-top:16px;gap:34px}
+  .stack>.pcard,.stack>.pcard:nth-child(n){position:relative;top:auto;min-height:0;padding:var(--pad)}
+  .itab{left:18px!important;width:auto!important;height:28px;padding:0 11px;gap:6px;font-size:var(--t-cap);border-radius:9px 9px 0 0;cursor:default}
+  .itab:hover{transform:none}
+  .itab.past::before{opacity:0}
+  .itab.on{font-weight:600;color:#3d3d44}
+  .itab.on .itn{color:var(--gy)}
+  .itab.on .itn::before{display:none}
+  .pcard .sum{grid-template-columns:1fr;gap:24px}
+  .pcard .sl{gap:24px}
+  .pcard h3{font-size:var(--t-xl)}
+  .pcard .one{font-size:var(--t-base)}
+}
+@media(prefers-reduced-motion:reduce){.itab,.itab::before{transition:none}.itab:hover{transform:none}}
+
+/* ===== 시안 4-2 · 색인 탭 스택 + 큰 화면(시안 2 방식) — PC만 ===== */
+@media(min-width:901px){
+  .pcard .sum{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:stretch;min-height:400px}
+  /* 화면 단: 카드 오른쪽·아래 가장자리까지 붙이고 넘치는 부분은 잘라냄 */
+  .pcard .sr{position:relative;display:block;margin:0 calc(-1 * var(--pad)) calc(4px - var(--pad)) 0;overflow:hidden;border-bottom-right-radius:calc(var(--r-xl) - 4px)}
+  .pcard .sr .scr{position:absolute;inset:0;margin:0;display:block}
+  .pcard .sr .scr .sc{position:absolute;left:3px;top:3px;right:0;bottom:-28px;width:auto;height:auto;border:var(--bw-3) solid var(--ink);border-right:0;border-bottom:0;border-radius:var(--r-lg) 0 0 0;box-shadow:none;transform:none;transition:transform .24s var(--ez)}
+  .pcard:hover .sr .scr .sc{transform:translateY(-8px);box-shadow:none}
+  .pcard .sr .scr .sc img{width:100%;height:auto}
+  /* 세로 화면·키오스크: 기기가 카드 아래에서 솟아오름 */
+  .pcard .sr .scr.pt .sc{left:50%;right:auto;width:340px;margin-left:-170px;border:var(--bw-3) solid var(--ink);border-bottom:0;border-radius:30px 30px 0 0}
+  .pcard .sr .scr.dev .kio{position:absolute;left:50%;top:6px;transform:translateX(-50%)}
+  .pcard:hover .sr .scr.dev .kio{transform:translate(-50%,-8px)}
+  .pcard .sr .scr.stand .ks{width:300px}.pcard .sr .scr.cab .ks{width:290px}
+  .pcard .sr .scr.stand .kb,.pcard .sr .scr.cab .kb{box-shadow:none}
+  /* 태블릿: 가로 화면처럼 오른쪽·아래가 잘림 */
+  .pcard .sr .scr.tab .kio{left:3px;top:3px;right:-60px;width:auto!important;transform:none;display:block}
+  .pcard:hover .sr .scr.tab .kio{transform:translateY(-8px)}
+  .pcard .sr .scr.tab .kb{box-shadow:none;border-radius:var(--r-lg) 0 0 0}
+  .pcard .sr .scr.tab .ks{max-width:none}
+}
+
+/* ===== 시안 4-3 · 4-2에서 ①키오스크 화면 아래까지 보이게 ②마우스 올릴 때 움직임 제거 ===== */
+/* ② hover 움직임 제거 — 화면·기기·색인 탭·카드 그림자 */
+.pcard:hover .sr .scr .sc,.pcard:hover .scr .sc{transform:none!important;box-shadow:none}
+.pcard:hover .sr .scr.dev .kio,.pcard:hover .scr.dev .kio{transition:none}
+.itab:hover{transform:none}
+.stack>.pcard:hover{box-shadow:0 -4px 0 var(--ink) inset,var(--o3) var(--o3) 0 var(--ink)}
+@media(min-width:901px){
+  .pcard .sum{min-height:460px}
+  .pcard:hover .sr .scr.dev .kio{transform:translateX(-50%)}
+  .pcard:hover .sr .scr.tab .kio{transform:none}
+  /* ① 키오스크: 화면 높이를 카드에 맞춰 화면 맨 아래까지 보이게(기기 하단 베젤·받침만 잘림) */
+  .pcard .sr .scr.stand .kio,.pcard .sr .scr.cab .kio{top:8px;bottom:-60px}
+  .pcard .sr .scr.stand .kb,.pcard .sr .scr.cab .kb{height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center}
+  .pcard .sr .scr.stand .ks{width:auto;height:calc(100% - 94px);flex:none}
+  .pcard .sr .scr.cab .ks{width:auto;height:calc(100% - 106px);flex:none}
+  .pcard .sr .scr.stand .kl,.pcard .sr .scr.cab .kl{align-self:stretch}
+}
+/* 태블릿(문해력탐험대): 잘라내지 않고 기기 전체를 화면 단 가운데에 둠 */
+@media(min-width:901px){
+  .pcard .sr .scr.tab .kio,.pcard:hover .sr .scr.tab .kio{left:0;right:var(--pad);top:calc(50% - 16px);bottom:auto;transform:translateY(-50%)}
+  .pcard .sr .scr.tab .kb{border-radius:var(--r-lg);padding:14px 18px}
+  .pcard .sr .scr.tab .ks img{width:100%;height:auto}
+}
+/* ===== 시안 4-4 · 웹 화면 창을 자스 화면 높이(1600:1120)에 맞춰 카드 아래쪽에 붙임 — 빈 흰 칸 없이 ===== */
+@media(min-width:901px){
+  .pcard .sr .scr:not(.dev):not(.pt) .sc{top:auto;bottom:0;height:auto;aspect-ratio:1600/1118}
+}
 </style>
 </head>
 <body>
@@ -933,7 +1036,7 @@ var P = [
  missing:['IA','스토리보드','회의록']
 },
 {
- id:'interviewking', main:{src:'assets/main_ik.webp',w:1440,h:900,cap:'유저 화면 메인',date:''}, no:'003', name:'면접왕 · 면접코치', tag:'B2C + B2G · B2B', period:'2025.01 – 재직 중', ac:'#17c08a',
+ id:'interviewking', main:{src:'assets/main_ik_figma.webp',w:1440,h:900,cap:'유저 화면 메인',date:''}, no:'003', name:'면접왕 · 면접코치', tag:'B2C + B2G · B2B', period:'2025.01 – 재직 중', ac:'#17c08a',
  cv:{role:'인계 후 개정 — 면접왕 2.0 IA·화면기획은 본인 작성',scope:'2.0 IA·화면기획 · 입력필드/시간표기/알림 정책 · 생기부 PDF 판정 7유형 · 매뉴얼·약관 · CS',out:'2.0 기획 <mark>28화면</mark> · 기획서 HTML 110개 · 입력필드 정책 <mark>26개</mark>'},
  stamp:'인계 후 개정', status:'오픈 · 운영 중 · 2.0 고도화 단계 확인 필요',
  one:'운영 중인 대입 AI 모의면접. 2.0 고도화를 28화면·입력필드 정책 26개의 정책 체계로 기획하고, 매뉴얼·약관·CS를 맡았습니다.',
@@ -969,7 +1072,7 @@ var P = [
  missing:['요구사항정의서','기능명세서','WBS']
 },
 {
- id:'crew', main:{src:'assets/main_crew.webp',w:1440,h:735,cap:'학생 면접 진행 화면',date:''}, no:'004', name:'승무원 면접', tag:'AI 면접 · 학원 맞춤 커스텀', period:'2025.06 – 2026.06', ac:'#2fb8d6',
+ id:'crew', main:{src:'assets/main_crew_report.webp',w:1440,h:735,cap:'학생 면접 진행 화면',date:''}, no:'004', name:'승무원 면접', tag:'AI 면접 · 학원 맞춤 커스텀', period:'2025.06 – 2026.06', ac:'#2fb8d6',
  cv:{role:'인계 후 개정 — 선임 기획자 초기 SB를 인계받아 요구사항·스토리보드 V1~V3·면접 구성 정책 작성',scope:'고객 요청 20건 판정 · 요구사항정의서 · 스토리보드 46p(학생 33 · 학원 관리자 13) · 면접 구성·평가 비율 정책 · 질문 DB V01→V04 총괄 · 매뉴얼 2종 · 2차 고객사 납품',out:'학원 3곳 운영 · 누적 모의면접 <mark>877건</mark> · 리포트 449건 (2026-09-18 실측)',outNote:'위드마인드 통합 대시보드 직접 조회값. 계약 금액·인원은 기재하지 않음'},
  stamp:'인계 후 개정', status:'운영 중 (학원 3곳) — 2차 개발 3건 반영 여부 확인 필요',
  one:'면접코치를 승무원 학원과 계약해 학원의 요구사항과 기출 데이터로 맞춤 커스텀한 AI 모의면접입니다. 승무원(항공사 취업)·항공과(대입) 면접에 맞게 요청 20건을 판정하고, 11문항 구성·평가 비율·학원별 질문 DB 분기까지 정책으로 정리해 학원 3곳에 납품했습니다.',
@@ -1012,7 +1115,7 @@ var P = [
  missing:['IA','유저플로우','WBS','회의록']
 },
 {
- id:'jobkok', main:{src:'assets/main_jobkok.webp',w:1440,h:806,cap:'구직자 화면 메인',date:''}, no:'005', name:'잡콕', en:'JOBKOK', tag:'Platform / Data', period:'2025.10 – 고도화 중', ac:'#ffc83d',
+ id:'jobkok', main:{src:'assets/main_jobkok_tall.webp',w:1440,h:806,cap:'구직자 화면 메인',date:''}, no:'005', name:'잡콕', en:'JOBKOK', tag:'Platform / Data', period:'2025.10 – 고도화 중', ac:'#ffc83d',
  cv:{role:'공동 — 고도화 기획 · QA · 데이터 담당',scope:'QA TC 작성 규칙 제정 · QA 체크리스트 설계(7인 분담) · 직무분류표 · 온톨로지 4종 · 약관 3종',out:'QA <mark>397케이스</mark> 설계, N/A <mark>12건 전부</mark> 기획서 미정의로 역추적'}, polFile:'잡콕_QA_체크리스트_임서하.xlsx',
  stamp:'공동', status:'개발중 · 고도화 진행 중',
  one:'AI 면접 분석 + 채용공고 통합 플랫폼. QA 397케이스를 설계해 N/A 12건 전부가 기획서 미정의였음을 역추적하고, 직무분류·온톨로지 등 AI 데이터 파트까지 맡았습니다.',
@@ -1048,7 +1151,7 @@ var P = [
  missing:['기능명세서','IA','WBS']
 },
 {
- id:'janggo', main:{src:'assets/main_janggo.webp',w:1440,h:945,cap:'구직자 화면 메인',date:''}, no:'006', name:'장고', en:'JANGO', tag:'서울형 R&D 사업 · B2G', period:'2026.04 – 2026.09', ac:'#9a63ff',
+ id:'janggo', main:{src:'assets/main_janggo_tall.webp',w:1440,h:945,cap:'구직자 화면 메인',date:''}, no:'006', name:'장고', en:'JANGO', tag:'서울형 R&D 사업 · B2G', period:'2026.04 – 2026.09', ac:'#9a63ff',
  cv:{role:'단독 — 기획 전담 + 인증·검증 문서 총괄',scope:'하이어 정책 이관 · 요구사항 v2.0 · 기능명세 v2.0 · IA 3도메인 · ISO/IEC 25023 사용성 검증 · TTA 증빙',out:'사용성 검증 <mark>176건</mark>으로 기획-구현 불일치(60초 vs 15초) 적발·수정'},
  stamp:'단독', status:'과제 완료 (2026-09-16 최종보고) · 서비스 단계 확인 필요',
  one:'장애인 취업지원 AI 플랫폼 R&D 시제품. 중단된 하이어의 확정 정책을 국가과제 요건(정량지표·ISO 검증·AI 신뢰성 증빙)에 맞춰 재설계·이관하고, 인증 대응 문서를 총괄했습니다.',
@@ -1238,19 +1341,15 @@ function buildCard(p,i){
      '<button type="button" class="ib x" aria-label="닫고 목록으로">&#10005;</button>'+
      '<i class="prog" aria-hidden="true"></i></div></div></div>';
   /* 요약 — 시안 4 · 한 줄 요약 + 증거 썸네일 */
-  var cv=p.cv, outDD = cv.out ? cv.out+(cv.outNote?' <small>· '+esc(cv.outNote)+'</small>':'') : esc(cv.outNote||'');
+  /* 시안 4 · 색인 탭 스택 — 앞면: 탭(번호+이름) / 메타 / 큰 이름 / 설명 / 대표 화면 / 자세히 보기
+     표 3행(역할·담당 범위·핵심 성과)·상태 줄·키워드 칩은 앞면에서 숨김 → 상세 01 개요·04 내가 한 일에서 확인 */
+  h+='<button type="button" class="itab" data-i="'+i+'" aria-controls="p-'+p.id+'" aria-label="'+esc(p.no)+' '+esc(p.name)+' 카드 위치로 이동">'+
+     '<span class="itn" aria-hidden="true">'+esc(p.no)+'</span><span class="itm" aria-hidden="true">'+esc(p.name)+'</span></button>';
   h+='<div class="pc-sw"><div class="in"><div class="sum"><div class="sl">'+
-     '<div class="tags"><span class="tag">'+p.no+' · '+esc(p.tag)+'</span><span class="tag">'+esc(p.period)+'</span></div>'+
-     '<h3>'+esc(p.name)+(p.en?'<small class="en" lang="en">'+esc(p.en)+'</small>':'')+'</h3><p class="one">'+esc(p.one)+'</p>'+
-     '<dl class="cv" aria-label="'+esc(p.name)+' 요약 경력기술서">'+
-       '<div><dt>역할</dt><dd>'+esc(cv.role)+(cv.roleCk?CK(cv.roleCk):'')+'</dd></div>'+
-       '<div><dt>담당 범위</dt><dd>'+esc(cv.scope)+'</dd></div>'+
-       '<div class="out'+(cv.out?'':' none')+'"><dt>핵심 성과</dt><dd>'+outDD+'</dd></div>'+
-     '</dl>'+
-     '<div class="ft">'+p.chips.map(function(c){return '<em>'+esc(c)+'</em>';}).join('')+'</div></div>'+
+     '<div class="sl-t"><div class="tags"><span class="tag">'+esc(p.tag)+'</span><span class="tag">'+esc(p.period)+'</span></div>'+
+     '<h3>'+esc(p.name)+(p.en?'<small class="en" lang="en">'+esc(p.en)+'</small>':'')+'</h3><p class="one">'+esc(p.one)+'</p></div>'+
+     '<div class="gorow"><button type="button" class="go" aria-expanded="false" aria-controls="d-'+p.id+'">자세히 보기 <i aria-hidden="true">&#8599;</i></button></div></div>'+
      '<div class="sr">'+polHTML(p)+'</div></div>'+
-     '<div class="gorow"><span class="st">'+esc(p.status)+'</span>'+
-     '<button type="button" class="go" aria-expanded="false" aria-controls="d-'+p.id+'">자세히 보기 <i aria-hidden="true">&#8599;</i></button></div>'+
      '</div></div>';
   /* 상세 */
   h+='<div class="pc-det" id="d-'+p.id+'">';
@@ -1314,6 +1413,68 @@ function buildCard(p,i){
 
 var stack=document.getElementById('stack');
 P.forEach(function(p,i){ stack.appendChild(buildCard(p,i)); });
+
+/* ---------- 시안 4 · 색인 탭 — 폭 배분 · 카드 높이 맞춤 · 현재 탭 · 탭 이동 ---------- */
+(function(){
+  var cards=[].slice.call(stack.querySelectorAll('.pcard')), tabs=cards.map(function(c){ return c.querySelector('.itab'); });
+  var rmq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function pc(){ return window.innerWidth>900; }
+  function live(){ return [].slice.call(stack.querySelectorAll('.pcard:not(.ph)')).length===cards.length && !document.querySelector('.pcard.flying'); }
+  /* 1) 탭 8개를 카드 윗변 한 줄에 — 글자 폭만큼 + 남는 폭은 고르게 나눠 붙임 */
+  function layoutTabs(){
+    tabs.forEach(function(t){ t.style.removeProperty('left'); t.style.removeProperty('width'); t.classList.remove('tight'); });
+    if(!pc()) return;
+    var W=cards[0].clientWidth, M=20, G=6, avail=W-2*M-G*(tabs.length-1);
+    var nat=tabs.map(function(t){ return Math.ceil(t.scrollWidth)+2; }), sum=nat.reduce(function(a,b){return a+b;},0);
+    if(sum>avail){ tabs.forEach(function(t){ t.classList.add('tight'); }); nat=tabs.map(function(t){ return Math.ceil(t.scrollWidth)+2; }); sum=nat.reduce(function(a,b){return a+b;},0); }
+    var extra=Math.max(0,(avail-sum)/tabs.length), x=M;
+    tabs.forEach(function(t,k){ var w=nat[k]+extra; t.style.left=x+'px'; t.style.width=w+'px'; x+=w+G; });
+  }
+  /* 2) 카드 높이를 가장 긴 카드에 맞춤 — 같은 위치에 겹쳐 쌓여도 아래 카드가 삐져나오지 않게 */
+  function equalize(){
+    stack.style.removeProperty('--eqh');
+    if(!pc()) return;
+    var mx=0; cards.forEach(function(c){ mx=Math.max(mx,c.offsetHeight); });
+    stack.style.setProperty('--eqh',mx+'px');
+  }
+  function pinTop(){ return parseFloat(getComputedStyle(cards[0]).top)||128; }
+  /* 3) 지금 보고 있는 카드 = 화면 위쪽 절반에 머리가 들어온 마지막 카드 */
+  var cur=-1;
+  function mark(){
+    var k=0, lim=pinTop()+cards[0].offsetHeight*.5;
+    cards.forEach(function(c,i){ if(c.getBoundingClientRect().top<=lim) k=i; });
+    if(k===cur) return; cur=k;
+    tabs.forEach(function(t,i){ t.classList.toggle('on',i===k); t.classList.toggle('past',i<k); if(i===k) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current'); });
+  }
+  var tk=false;
+  function onScroll(){ if(tk||!live()) return; tk=true; requestAnimationFrame(function(){ tk=false; mark(); }); }
+  /* 4) 탭 → 그 카드가 맨 앞에 오는 스크롤 위치로 */
+  function slotY(i){
+    if(!pc()) return cards[i].getBoundingClientRect().top+window.scrollY-24;
+    var cs=getComputedStyle(stack), y=stack.getBoundingClientRect().top+window.scrollY+(parseFloat(cs.paddingTop)||0), gp=parseFloat(cs.rowGap)||0;
+    for(var k=0;k<i;k++) y+=cards[k].offsetHeight+gp;
+    return y-pinTop();
+  }
+  function go(i){ window.scrollTo({top:Math.max(0,Math.round(slotY(i))),behavior:rmq.matches?'instant':'smooth'}); }
+  stack.addEventListener('click',function(e){ var t=e.target.closest('.itab'); if(!t) return; go(+t.getAttribute('data-i')); });
+  stack.addEventListener('keydown',function(e){
+    var t=e.target.closest && e.target.closest('.itab'); if(!t) return;
+    var i=+t.getAttribute('data-i'), n=i;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown') n=Math.min(tabs.length-1,i+1);
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp') n=Math.max(0,i-1);
+    else if(e.key==='Home') n=0; else if(e.key==='End') n=tabs.length-1;
+    else return;
+    e.preventDefault(); if(n===i) return;
+    tabs[n].focus({preventScroll:true}); go(n);
+  });
+  function all(){ if(!live()) return; layoutTabs(); equalize(); cur=-1; mark(); }
+  all();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(all);
+  window.addEventListener('load',all);
+  window.addEventListener('scroll',onScroll,{passive:true});
+  var rz; window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(all,120); });
+  [].slice.call(stack.querySelectorAll('img')).forEach(function(im){ if(!im.complete) im.addEventListener('load',function(){ if(live()) equalize(); }); });
+})();
 
 
   /* ---------- E4 : 히어로 제목 글자 stagger ---------- */
